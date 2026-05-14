@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengusir Malas 📚</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#4facfe,#6a5acd,#00c9a7);
+    color:white;
+    text-align:center;
+    transition:0.5s;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+.book{
+    width:180px;
+    height:180px;
+    background:white;
+    border-radius:30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:80px;
+    cursor:pointer;
+    user-select:none;
+    box-shadow:0 0 30px rgba(255,255,255,0.5);
+    transition:0.2s;
+    animation:float 3s infinite ease-in-out;
+}
+
+.book:active{
+    transform:scale(0.95);
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0px);}
+}
+
+.timer{
+    margin-top:25px;
+    font-size:2rem;
+    font-weight:bold;
+}
+
+.message{
+    margin-top:15px;
+    font-size:1.4rem;
+    min-height:40px;
+}
+
+.focus{
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 20px #fff;}
+    50%{box-shadow:0 0 50px #00ffcc;}
+    100%{box-shadow:0 0 20px #fff;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📚 Pengusir Malas</h1>
+
+<p>
+Tekan dan tahan buku selama mungkin agar tetap fokus belajar!
+</p>
+
+<div class="book" id="book">
+📖
+</div>
+
+<div class="timer">
+⏱️ Waktu Bertahan:
+<span id="time">0</span> detik
+</div>
+
+<div class="message" id="message">
+Semangat belajar ya ✨
+</div>
+
+<script>
+
+const book = document.getElementById("book");
+const timeText = document.getElementById("time");
+const message = document.getElementById("message");
+
+let timer;
+let seconds = 0;
+let holding = false;
+
+// Suara robot
+function playWarning(){
+
+    const text = "Ayo fokus dan semangat belajar";
+
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "id-ID";
+    speech.pitch = 1;
+    speech.rate = 0.9;
+    speech.volume = 1;
+
+    speechSynthesis.speak(speech);
+}
+
+// Saat ditekan
+function startHold(){
+
+    if(holding) return;
+
+    holding = true;
+
+    book.classList.add("focus");
+
+    message.innerHTML = "🔥 Fokus! Jangan dilepas!";
+
+    timer = setInterval(()=>{
+
+        seconds++;
+
+        timeText.innerHTML = seconds;
+
+    },1000);
+}
+
+// Saat dilepas
+function stopHold(){
+
+    if(!holding) return;
+
+    holding = false;
+
+    clearInterval(timer);
+
+    book.classList.remove("focus");
+
+    playWarning();
+
+    message.innerHTML =
+    "⚠️ Ayo Fokus! Kamu bertahan " + seconds + " detik";
+}
+
+// Untuk komputer
+book.addEventListener("mousedown", startHold);
+book.addEventListener("mouseup", stopHold);
+book.addEventListener("mouseleave", stopHold);
+
+// Untuk HP
+book.addEventListener("touchstart", startHold);
+book.addEventListener("touchend", stopHold);
+
+</script>
+
+</body>
+</html>
